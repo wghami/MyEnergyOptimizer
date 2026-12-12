@@ -1,0 +1,3 @@
+# Sites that refuse automated checks from CI runners (429 every week), so the weekly lychee job
+# cannot tell whether the page still exists. Check these by hand when editing the page that cites them.
+^https://www\.potentielsolaire\.com/
