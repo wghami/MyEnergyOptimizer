@@ -14,6 +14,42 @@ becomes an issue on the template repository; never weaken a rule locally instead
 
 -->
 
+## 2026-12-12 — DOC-4: weekly lychee fails forever on sites that answer 429
+
+- **Context:** the weekly workflow failed seven weeks in a row, and mailed the owner each time.
+- **Problem:** `potentielsolaire.com` answers every CI request with 429 Too Many Requests. Lychee
+  counts that as a broken link, so the job can never pass while the page is cited, even though the
+  page is fine. The template gives no place to list such sites, so the only way out was to find
+  that lychee reads a `.lycheeignore` file.
+- **Proposal:**
+  - Ship an empty, commented `.lycheeignore` (project-owned) and name it in DOC-4.
+  - Consider `--accept 200..=299,429` or lychee's retry/`--max-retries` options, so a rate limit
+    is a warning, not a broken link.
+- **Status:** open
+
+## 2026-12-12 — COM-1 / DEP-3: Dependabot PRs can never pass `check-commits`
+
+- **Context:** eleven Dependabot PRs were open, all red, including three security fixes.
+- **Problem:** DEP-3 says Dependabot PRs pass the same gates as any other PR. But Dependabot
+  writes `build(deps): Bump x from a to b`, and COM-1 requires a lower-case verb. Dependabot's
+  `commit-message` options set only the prefix and scope, never the verb, so the check fails on
+  every Dependabot commit and DEP-3 cannot be met.
+- **Proposal:** let `standards check-commits` accept Dependabot's fixed `Bump` summary (author
+  `dependabot[bot]`, summary matching `Bump .+ from .+ to .+`), or lower-case it in a
+  documented exception. Add a test with a real Dependabot commit message.
+- **Status:** open
+
+## 2026-12-12 — SEC-8 / DEP-3: one fix per PR cannot pass the audit when two CVEs are open
+
+- **Context:** filelock, soupsieve and tornado each had a known vulnerability at once.
+- **Problem:** Dependabot opens one PR per package. Each PR runs `pip-audit`, which still finds the
+  other two vulnerabilities, so every fix PR is red and none can merge. The fix had to be a
+  hand-made PR upgrading all three.
+- **Proposal:** in the template's `dependabot.yml`, group security updates into one PR
+  (`groups: security: applies-to: security-updates, patterns: ["*"]`) for each ecosystem, and say
+  in SEC-8 what to do when several advisories land together.
+- **Status:** open
+
 ## 2026-10-25 — DOC-4: every docs build prints a MkDocs 2 banner
 
 - **Context:** every `mkdocs build --strict` in M2.
