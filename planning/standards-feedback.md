@@ -14,6 +14,24 @@ becomes an issue on the template repository; never weaken a rule locally instead
 
 -->
 
+## 2026-12-28 — SEC-8: no path when an advisory has no fixed release
+
+- **Context:** the weekly audit, then every PR, failed on GHSA-rr9w-vmjp-9cg9 (pillow <= 13.0.0,
+  a crash in `ImageMath` division). pillow 13.0.0 was the latest release and no fix was listed.
+  pillow came only from matplotlib in the dev group, and nothing here used `ImageMath`.
+- **Problem:** SEC-8 says only "no known vulnerabilities". With no fix to upgrade to, the choice
+  is a red CI that blocks every PR, or an ignore the standards do not mention. The ignore had to
+  go inline in the template-owned `ci.yml` and `weekly.yml`, so `copier update` will conflict
+  there, and nothing reminds anyone to drop it when the fix ships.
+- **Proposal:**
+  - Say in SEC-8 when an unfixed advisory may be ignored (e.g. not reachable, or dev-only), and
+    that each ignore carries a reason and a link.
+  - Read the ignores from a project-owned file (like `.lycheeignore`), passed to `pip-audit` as
+    `--ignore-vuln` by both workflows.
+  - Have the weekly job fail once an ignored advisory gets a fixed release, so the ignore is
+    removed.
+- **Status:** open
+
 ## 2026-12-12 — DOC-4: weekly lychee fails forever on sites that answer 429
 
 - **Context:** the weekly workflow failed seven weeks in a row, and mailed the owner each time.
