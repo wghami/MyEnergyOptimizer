@@ -43,7 +43,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
   - Ship an empty, commented `.lycheeignore` (project-owned) and name it in DOC-4.
   - Consider `--accept 200..=299,429` or lychee's retry/`--max-retries` options, so a rate limit
     is a warning, not a broken link.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/37
 
 ## 2026-12-12 — COM-1 / DEP-3: Dependabot PRs can never pass `check-commits`
 
@@ -55,7 +55,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** let `standards check-commits` accept Dependabot's fixed `Bump` summary (author
   `dependabot[bot]`, summary matching `Bump .+ from .+ to .+`), or lower-case it in a
   documented exception. Add a test with a real Dependabot commit message.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/38
 
 ## 2026-12-12 — SEC-8 / DEP-3: one fix per PR cannot pass the audit when two CVEs are open
 
@@ -66,7 +66,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** in the template's `dependabot.yml`, group security updates into one PR
   (`groups: security: applies-to: security-updates, patterns: ["*"]`) for each ecosystem, and say
   in SEC-8 what to do when several advisories land together.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/39
 
 ## 2026-10-25 — DOC-4: every docs build prints a MkDocs 2 banner
 
@@ -76,7 +76,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
   relies on.
 - **Proposal:** set `NO_MKDOCS_2_WARNING=1` in the hook and in CI. Pin `mkdocs<2` with a note, or
   plan the migration in the template.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/40
 
 ## 2026-10-25 — SEC-14: `private/` is invisible to cloud sessions
 
@@ -89,7 +89,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
   - Suggest a layout that keeps personal data apart from the rest (`private/handoff/`,
     `private/tools/`), so the rest can be uploaded on its own; handoffs carry a time stamp.
   - Recommend a committed, dated handoff without personal data when cloud continuity matters.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/41
 
 ## 2026-10-25 — missing rule: a standard fail-fast merge procedure
 
@@ -107,7 +107,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
   agent session re-invents it, and a cloud session does not have the local helper.
 - **Proposal:** add `standards ship --title ... --body-file ...` to the CLI, with fail-fast
   semantics. Document it in `09-ci-cd.md` and the PR template.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/42
 
 ## 2026-10-25 — PY-1 / ruff RUF001-003: typographic characters in docstrings
 
@@ -117,7 +117,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** set `allowed-confusables = ["×", "–", "≤", "€"]` in the template's ruff
   configuration, as a list the project can override. Or document the choice: ASCII in code,
   typography in Markdown.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/43
 
 ## 2026-10-25 — DOC-12 / TST-14: notebooks have no readable committed source
 
@@ -129,7 +129,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** pair each notebook with a jupytext percent-format source
   (`notebooks/NN-concept.py`). Add a hook that checks the `.ipynb` matches its source and is
   executed. Review happens on the `.py`.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/44
 
 ## 2026-10-25 — VER-5: the wheel's package data is never tested
 
@@ -141,7 +141,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** add a CI job that builds the wheel, installs it in a clean venv and runs a smoke
   test: import, entry points, `importlib.resources` lookups. Optionally, check the expected data
   globs in the wheel.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/45
 
 ## 2026-10-25 — COM-2: nothing detects an unmarked breaking API change
 
@@ -152,7 +152,7 @@ becomes an issue on the template repository; never weaken a rule locally instead
 - **Proposal:** add `standards check-api`, using griffe to diff the public API against the last
   tag. Removed names or incompatible signatures then require `!` and a `BREAKING CHANGE:` footer.
   Run it in the pre-push stage and in CI.
-- **Status:** open
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/46
 
 ## 2026-10-25 — TST-12: two test files with the same name silently drop tests
 
@@ -167,7 +167,8 @@ becomes an issue on the template repository; never weaken a rule locally instead
   `tests/security/test_schedule_files.py` collided. This time plain pytest failed at collection,
   so the problem was caught, but only after the fact. It happened a third time in M2 task 4
   (`tests/unit/engine/test_price_bases.py` and `tests/contract/test_price_bases.py`).
-- **Status:** open (the files were renamed here)
+- **Status:** filed https://github.com/wghami/python-project-standards/issues/47 (the files
+  were renamed here)
 
 ## 2026-10-25 — LAY-7: `copier update` leaves conflict markers in `uv.lock`
 
